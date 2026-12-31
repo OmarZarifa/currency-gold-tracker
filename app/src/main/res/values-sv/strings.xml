@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Guld &amp; valutor</string>
-    <string name="welcome">Guld, valutor och prisaviseringar</string>
+    <string name="tab_rates">Kurser</string>
+    <string name="tab_settings">Inställningar</string>
+    <string name="gold">Guld</string>
+    <string name="per_ounce">per troyuns</string>
+    <string name="per_gram">pris per gram</string>
+    <string name="loading">Laddar…</string>
+    <string name="last_updated">Senast uppdaterad: %1$s</string>
+    <string name="error_offline">Kunde inte uppdatera priserna. Visar senast sparade data.</string>
+    <string name="converter_label">Belopp i USD</string>
+    <string name="add_currency">Lägg till valuta</string>
+    <string name="search_or_code">Sök eller skriv en kod med 3 bokstäver</string>
+    <string name="add_custom_code">Lägg till %1$s</string>
+    <string name="delete">Ta bort</string>
+    <string name="settings">Inställningar</string>
+    <string name="language">Språk</string>
+    <string name="system_default">System</string>
+    <string name="check_frequency">Kontrollfrekvens i bakgrunden</string>
+    <string name="gold_currency">Valuta för guldpris</string>
+    <string name="theme">Tema</string>
+    <string name="theme_light">Ljust</string>
+    <string name="theme_dark">Mörkt</string>
 </resources>

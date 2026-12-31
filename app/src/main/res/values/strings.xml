@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Gold &amp; FX Tracker</string>
-    <string name="welcome">Gold, currencies and price alerts</string>
+    <string name="tab_rates">Rates</string>
+    <string name="tab_settings">Settings</string>
+    <string name="gold">Gold</string>
+    <string name="per_ounce">per troy ounce</string>
+    <string name="per_gram">price per gram</string>
+    <string name="loading">Loading…</string>
+    <string name="last_updated">Last updated: %1$s</string>
+    <string name="error_offline">Could not refresh prices. Showing the last saved data.</string>
+    <string name="converter_label">Amount in USD</string>
+    <string name="add_currency">Add currency</string>
+    <string name="search_or_code">Search or type a 3-letter code</string>
+    <string name="add_custom_code">Add %1$s</string>
+    <string name="delete">Delete</string>
+    <string name="settings">Settings</string>
+    <string name="language">Language</string>
+    <string name="system_default">System</string>
+    <string name="check_frequency">Background check frequency</string>
+    <string name="gold_currency">Gold display currency</string>
+    <string name="theme">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
 </resources>

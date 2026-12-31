@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">متتبع الذهب والعملات</string>
-    <string name="welcome">الذهب والعملات وتنبيهات الأسعار</string>
+    <string name="tab_rates">الأسعار</string>
+    <string name="tab_settings">الإعدادات</string>
+    <string name="gold">الذهب</string>
+    <string name="per_ounce">للأونصة</string>
+    <string name="per_gram">السعر للغرام</string>
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="last_updated">آخر تحديث: %1$s</string>
+    <string name="error_offline">تعذّر تحديث الأسعار. يتم عرض آخر بيانات محفوظة.</string>
+    <string name="converter_label">المبلغ بالدولار</string>
+    <string name="add_currency">إضافة عملة</string>
+    <string name="search_or_code">ابحث أو اكتب رمزًا من 3 أحرف</string>
+    <string name="add_custom_code">إضافة %1$s</string>
+    <string name="delete">حذف</string>
+    <string name="settings">الإعدادات</string>
+    <string name="language">اللغة</string>
+    <string name="system_default">النظام</string>
+    <string name="check_frequency">تكرار الفحص في الخلفية</string>
+    <string name="gold_currency">عملة عرض الذهب</string>
+    <string name="theme">المظهر</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
 </resources>
