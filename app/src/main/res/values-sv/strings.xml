@@ -31,4 +31,26 @@
     <string name="stat_low">Lägsta</string>
     <string name="stat_change">Ändring</string>
     <string name="share_chart">Dela diagram</string>
+    <string name="tab_alerts">Aviseringar</string>
+    <string name="channel_name">Prisaviseringar</string>
+    <string name="notif_title">Prisavisering</string>
+    <string name="notif_below">%1$s sjönk till %2$s (mål %3$s)</string>
+    <string name="notif_above">%1$s steg till %2$s (mål %3$s)</string>
+    <string name="notif_change">%1$s ändrades med %2$s, nu %3$s</string>
+    <string name="permission_needed">Tillåt aviseringar för att få prisaviseringar.</string>
+    <string name="allow_notifications">Tillåt aviseringar</string>
+    <string name="check_now">Kontrollera nu</string>
+    <string name="check_none_fired">Priserna kontrollerades. Inga aviseringar utlöstes.</string>
+    <string name="check_fired">%d avisering(ar) utlöstes.</string>
+    <string name="check_failed">Kunde inte kontrollera priserna. Försök igen senare.</string>
+    <string name="no_alerts">Inga aviseringar än. Tryck på + för att skapa en.</string>
+    <string name="new_alert">Ny avisering</string>
+    <string name="cond_below">Sjunker under</string>
+    <string name="cond_above">Stiger över</string>
+    <string name="cond_change">Ändras med %</string>
+    <string name="current_price">Nuvarande: %1$s</string>
+    <string name="percent_label">Procentuell ändring</string>
+    <string name="target_label">Målpris (nu %1$s)</string>
+    <string name="create">Skapa</string>
+    <string name="cancel">Avbryt</string>
 </resources>

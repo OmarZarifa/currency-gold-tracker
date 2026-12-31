@@ -2,6 +2,7 @@ package com.omarzarifa.currencygold.ui
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material.icons.filled.Timeline
@@ -21,6 +22,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.omarzarifa.currencygold.R
+import com.omarzarifa.currencygold.ui.alerts.AlertsScreen
 import com.omarzarifa.currencygold.ui.charts.ChartsScreen
 import com.omarzarifa.currencygold.ui.rates.RatesScreen
 import com.omarzarifa.currencygold.ui.settings.SettingsScreen
@@ -28,6 +30,7 @@ import com.omarzarifa.currencygold.ui.settings.SettingsScreen
 private enum class Tab(val route: String, val labelRes: Int, val icon: ImageVector) {
     RATES("rates", R.string.tab_rates, Icons.Filled.ShowChart),
     CHARTS("charts", R.string.tab_charts, Icons.Filled.Timeline),
+    ALERTS("alerts", R.string.tab_alerts, Icons.Filled.Notifications),
     SETTINGS("settings", R.string.tab_settings, Icons.Filled.Settings),
 }
 
@@ -60,6 +63,7 @@ fun AppNavigation(vm: AppViewModel) {
         NavHost(nav, startDestination = Tab.RATES.route, modifier = Modifier.padding(padding)) {
             composable(Tab.RATES.route) { RatesScreen(vm) }
             composable(Tab.CHARTS.route) { ChartsScreen(vm) }
+            composable(Tab.ALERTS.route) { AlertsScreen(vm) }
             composable(Tab.SETTINGS.route) { SettingsScreen(vm) }
         }
     }

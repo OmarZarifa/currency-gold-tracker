@@ -7,7 +7,9 @@ import com.omarzarifa.currencygold.data.MarketRepository
 import com.omarzarifa.currencygold.data.local.PreferencesRepository
 import com.omarzarifa.currencygold.data.model.AppSettings
 import com.omarzarifa.currencygold.data.model.MarketSnapshot
+import com.omarzarifa.currencygold.data.model.PriceAlert
 import com.omarzarifa.currencygold.data.model.PricePoint
+import com.omarzarifa.currencygold.worker.PriceChecker
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -25,6 +27,30 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         prefs.trackedCurrencies.stateIn(viewModelScope, SharingStarted.Eagerly, PreferencesRepository.DEFAULT_CURRENCIES)
     val settings: StateFlow<AppSettings> =
         prefs.settings.stateIn(viewModelScope, SharingStarted.Eagerly, AppSettings())
+
+    val alerts: StateFlow<List<PriceAlert>> =
+        prefs.alerts.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    val checking = MutableStateFlow(false)
+
+    fun addAlert(a: PriceAlert) = viewModelScope.launch { prefs.setAlerts(alerts.value + a) }
+    fun deleteAlert(id: String) = viewModelScope.launch { prefs.setAlerts(alerts.value.filterNot { it.id == id }) }
+    fun updateAlert(a: PriceAlert) = viewModelScope.launch {
+        prefs.setAlerts(alerts.value.map { if (it.id == a.id) a else it })
+    }
+
+    /** Runs an immediate check; returns the number of alerts fired, or null on failure. */
+    suspend fun checkNow(): Int? {
+        checking.value = true
+        return try {
+            PriceChecker.run(getApplication(), ignoreCooldown = true)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            null
+        } finally {
+            checking.value = false
+        }
+    }
 
     val refreshing = MutableStateFlow(false)
     val error = MutableStateFlow(false)

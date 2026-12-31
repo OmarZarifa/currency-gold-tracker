@@ -31,4 +31,26 @@
     <string name="stat_low">الأدنى</string>
     <string name="stat_change">التغيّر</string>
     <string name="share_chart">مشاركة المخطط</string>
+    <string name="tab_alerts">التنبيهات</string>
+    <string name="channel_name">تنبيهات الأسعار</string>
+    <string name="notif_title">تنبيه سعر</string>
+    <string name="notif_below">%1$s انخفض إلى %2$s (الهدف %3$s)</string>
+    <string name="notif_above">%1$s ارتفع إلى %2$s (الهدف %3$s)</string>
+    <string name="notif_change">%1$s تغيّر بنسبة %2$s ليصبح %3$s</string>
+    <string name="permission_needed">اسمح بالإشعارات لتصلك تنبيهات الأسعار.</string>
+    <string name="allow_notifications">السماح بالإشعارات</string>
+    <string name="check_now">افحص الآن</string>
+    <string name="check_none_fired">تم فحص الأسعار. لم يتم تفعيل أي تنبيه.</string>
+    <string name="check_fired">تم تفعيل %d تنبيه.</string>
+    <string name="check_failed">تعذّر فحص الأسعار. حاول لاحقًا.</string>
+    <string name="no_alerts">لا توجد تنبيهات بعد. اضغط + لإنشاء تنبيه.</string>
+    <string name="new_alert">تنبيه جديد</string>
+    <string name="cond_below">ينخفض عن</string>
+    <string name="cond_above">يرتفع عن</string>
+    <string name="cond_change">يتغيّر بنسبة %</string>
+    <string name="current_price">الحالي: %1$s</string>
+    <string name="percent_label">نسبة التغيّر</string>
+    <string name="target_label">السعر المستهدف (الآن %1$s)</string>
+    <string name="create">إنشاء</string>
+    <string name="cancel">إلغاء</string>
 </resources>

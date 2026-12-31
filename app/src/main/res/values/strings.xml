@@ -31,4 +31,26 @@
     <string name="stat_low">Low</string>
     <string name="stat_change">Change</string>
     <string name="share_chart">Share chart</string>
+    <string name="tab_alerts">Alerts</string>
+    <string name="channel_name">Price alerts</string>
+    <string name="notif_title">Price alert</string>
+    <string name="notif_below">%1$s dropped to %2$s (target %3$s)</string>
+    <string name="notif_above">%1$s rose to %2$s (target %3$s)</string>
+    <string name="notif_change">%1$s changed by %2$s, now %3$s</string>
+    <string name="permission_needed">Allow notifications to receive price alerts.</string>
+    <string name="allow_notifications">Allow notifications</string>
+    <string name="check_now">Check now</string>
+    <string name="check_none_fired">Prices checked. No alerts triggered.</string>
+    <string name="check_fired">%d alert(s) triggered.</string>
+    <string name="check_failed">Could not check prices. Try again later.</string>
+    <string name="no_alerts">No alerts yet. Tap + to create one.</string>
+    <string name="new_alert">New alert</string>
+    <string name="cond_below">Drops below</string>
+    <string name="cond_above">Rises above</string>
+    <string name="cond_change">Changes by %</string>
+    <string name="current_price">Current: %1$s</string>
+    <string name="percent_label">Percent change</string>
+    <string name="target_label">Target price (now %1$s)</string>
+    <string name="create">Create</string>
+    <string name="cancel">Cancel</string>
 </resources>
