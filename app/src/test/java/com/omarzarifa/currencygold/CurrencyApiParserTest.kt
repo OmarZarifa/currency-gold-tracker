@@ -59,3 +59,12 @@ class SampleDatesTest {
         assertEquals(today.minusDays(29), d.first())
     }
 }
+
+class GoldAssetKeyTest {
+    @Test
+    fun gramKeys() {
+        val rates = mapOf("XAU" to 1.0 / 3110.34768)
+        assertEquals(100.0, MarketRepository.valueOf("GOLD:24K", rates)!!, 1e-6)
+        assertEquals(87.5, MarketRepository.valueOf("GOLD:21K", rates)!!, 1e-6)
+    }
+}

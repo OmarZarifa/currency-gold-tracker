@@ -22,4 +22,13 @@
     <string name="theme">Tema</string>
     <string name="theme_light">Ljust</string>
     <string name="theme_dark">Mörkt</string>
+    <string name="tab_charts">Diagram</string>
+    <string name="gold_oz">Guld (uns)</string>
+    <string name="gold_24k_gram">Guld 24K (g)</string>
+    <string name="chart_unavailable">Prishistorik är inte tillgänglig just nu.</string>
+    <string name="stat_current">Nuvarande</string>
+    <string name="stat_high">Högsta</string>
+    <string name="stat_low">Lägsta</string>
+    <string name="stat_change">Ändring</string>
+    <string name="share_chart">Dela diagram</string>
 </resources>

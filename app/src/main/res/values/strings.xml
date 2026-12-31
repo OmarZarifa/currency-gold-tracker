@@ -22,4 +22,13 @@
     <string name="theme">Theme</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="tab_charts">Charts</string>
+    <string name="gold_oz">Gold (oz)</string>
+    <string name="gold_24k_gram">Gold 24K (g)</string>
+    <string name="chart_unavailable">Price history is not available right now.</string>
+    <string name="stat_current">Current</string>
+    <string name="stat_high">High</string>
+    <string name="stat_low">Low</string>
+    <string name="stat_change">Change</string>
+    <string name="share_chart">Share chart</string>
 </resources>

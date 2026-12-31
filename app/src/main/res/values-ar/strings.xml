@@ -22,4 +22,13 @@
     <string name="theme">المظهر</string>
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
+    <string name="tab_charts">المخططات</string>
+    <string name="gold_oz">الذهب (أونصة)</string>
+    <string name="gold_24k_gram">ذهب عيار 24 (غرام)</string>
+    <string name="chart_unavailable">سجل الأسعار غير متاح حاليًا.</string>
+    <string name="stat_current">الحالي</string>
+    <string name="stat_high">الأعلى</string>
+    <string name="stat_low">الأدنى</string>
+    <string name="stat_change">التغيّر</string>
+    <string name="share_chart">مشاركة المخطط</string>
 </resources>

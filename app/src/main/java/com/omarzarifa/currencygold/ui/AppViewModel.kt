@@ -7,6 +7,8 @@ import com.omarzarifa.currencygold.data.MarketRepository
 import com.omarzarifa.currencygold.data.local.PreferencesRepository
 import com.omarzarifa.currencygold.data.model.AppSettings
 import com.omarzarifa.currencygold.data.model.MarketSnapshot
+import com.omarzarifa.currencygold.data.model.PricePoint
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -26,6 +28,31 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     val refreshing = MutableStateFlow(false)
     val error = MutableStateFlow(false)
+
+    val history = MutableStateFlow<List<PricePoint>>(emptyList())
+    val historyLoading = MutableStateFlow(false)
+    val historyError = MutableStateFlow(false)
+    private var historyJob: Job? = null
+
+    fun loadHistory(assetKey: String, days: Int) {
+        historyJob?.cancel()
+        historyJob = viewModelScope.launch {
+            historyLoading.value = true
+            historyError.value = false
+            try {
+                val points = market.history(assetKey, days)
+                history.value = points
+                historyError.value = points.size < 2
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                history.value = emptyList()
+                historyError.value = true
+            } finally {
+                historyLoading.value = false
+            }
+        }
+    }
 
     init {
         refresh()
