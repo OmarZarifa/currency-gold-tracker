@@ -1,0 +1,61 @@
+package com.omarzarifa.currencygold.data
+
+import com.omarzarifa.currencygold.data.model.MarketSnapshot
+import com.omarzarifa.currencygold.data.model.PricePoint
+import com.omarzarifa.currencygold.data.remote.MarketApi
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import java.time.LocalDate
+
+class MarketRepository(private val api: MarketApi = MarketApi()) {
+
+    /** Builds a snapshot with today's values and the previous-day values for daily change. */
+    suspend fun fetchSnapshot(): MarketSnapshot = coroutineScope {
+        val latest = api.latestRates()
+        val previousDeferred = async {
+            runCatching { api.ratesOn(LocalDate.now().minusDays(1)) }.getOrNull()
+        }
+        val gold = api.goldUsdPerOunce(latest.rates)
+        val previous = previousDeferred.await()
+        val previousGold = previous?.rates?.get("XAU")?.takeIf { it > 0 }?.let { 1.0 / it }
+        MarketSnapshot(
+            date = latest.date,
+            fetchedAtMillis = System.currentTimeMillis(),
+            goldUsdPerOz = gold,
+            rates = latest.rates,
+            previousRates = previous?.rates.orEmpty(),
+            previousGoldUsdPerOz = previousGold,
+        )
+    }
+
+    /** Returns USD-based price history. [assetKey] is "CURRENCY:SEK" or "GOLD:OZ". */
+    suspend fun history(assetKey: String, days: Int): List<PricePoint> = coroutineScope {
+        val dates = sampleDates(LocalDate.now(), days)
+        val jobs = dates.map { d -> async { d to runCatching { api.ratesOn(d) }.getOrNull() } }
+        jobs.mapNotNull { job ->
+            val (date, parsed) = job.await()
+            val value = parsed?.let { valueOf(assetKey, it.rates) } ?: return@mapNotNull null
+            PricePoint(date.toString(), value)
+        }
+    }
+
+    companion object {
+        /** At most 15 evenly spaced dates ending today, covering the last [days] days. */
+        fun sampleDates(today: LocalDate, days: Int): List<LocalDate> {
+            val count = minOf(days, 15)
+            if (count <= 1) return listOf(today)
+            return (0 until count).map { i ->
+                today.minusDays(Math.round((days - 1) * (1.0 - i.toDouble() / (count - 1))))
+            }.distinct()
+        }
+
+        fun valueOf(assetKey: String, rates: Map<String, Double>): Double? {
+            val (type, id) = assetKey.split(":", limit = 2).let { it[0] to it.getOrElse(1) { "" } }
+            return when (type) {
+                "CURRENCY" -> rates[id.uppercase()]
+                "GOLD" -> rates["XAU"]?.takeIf { it > 0 }?.let { 1.0 / it }
+                else -> null
+            }
+        }
+    }
+}
