@@ -1,14 +1,14 @@
 # Gold & FX Tracker
 
-Android app (Kotlin + Jetpack Compose) for tracking gold and currency exchange rates, with price-history charts and background price alerts.
+Android app (Kotlin + Jetpack Compose) for tracking gold and currency exchange rates, with cross-currency conversion, price-history charts, and background price alerts.
 
 ## Features
 
 - Live gold price (per ounce and per gram in 24K / 21K / 18K)
-- USD exchange rates for SEK, SYP, EUR and any other currency you add (any ISO code supported by the API)
-- Quick USD converter
-- 7 / 14 / 30 day interactive charts, shareable as PNG
-- Alerts: price drops below, rises above, or changes by a given percent, delivered as Android notifications from a background job
+- Flexible base currency and tracked list (SEK, SYP, EUR, USD, plus any ISO currency code supported by the API)
+- Interactive any-to-any currency converter with one-tap swap (e.g. USD ↔ SEK, EUR ↔ SYP, EUR ↔ SEK)
+- Interactive charts for gold and any currency pair across `7D`, `1M`, `3M`, `6M`, and `1Y`, shareable as PNG
+- Alerts for gold or any currency pair: drops below, rises above, or changes by a given percent, delivered as Android notifications from a background job
 - Languages: Arabic (RTL), English, Swedish
 - Light / dark / system theme
 
@@ -22,12 +22,13 @@ Android app (Kotlin + Jetpack Compose) for tracking gold and currency exchange r
 Requires JDK 17+ and the Android SDK (API 35).
 
 ```
-./gradlew testDebugUnitTest lintDebug assembleDebug
+./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+The APKs are written to `app/build/outputs/apk/debug/app-debug.apk` and `app/build/outputs/apk/release/app-release.apk`.
 
-## CI/CD
+## CI/CD & Release Signing
 
-- `Android CI` runs unit tests, lint and a debug build on every push and pull request to `main`, and uploads the APK as an artifact.
-- `Release` builds APKs on `v*` tags (or manually) and publishes them to GitHub Releases.
+- `Android CI` runs unit tests, lint, and APK builds on every push and pull request to `main`. On pushes to `main`, it also builds a signed release APK when signing secrets are configured.
+- `Release` builds signed `APK` and `AAB` artifacts on `v*` tags (or manually via workflow dispatch) and publishes them to GitHub Releases.
+- Signing reads `KEYSTORE_FILE`, `KEY_STORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` from the environment (populated in GitHub Actions from the `SIGNING_KEY`, `KEY_STORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` repository secrets).
