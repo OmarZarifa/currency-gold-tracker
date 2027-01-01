@@ -53,4 +53,16 @@
     <string name="target_label">Målpris (nu %1$s)</string>
     <string name="create">Skapa</string>
     <string name="cancel">Avbryt</string>
+    <string name="converter_title">Valutaomvandlare</string>
+    <string name="from_currency">Från valuta</string>
+    <string name="to_currency">Till valuta</string>
+    <string name="swap">Byt valutor</string>
+    <string name="amount_label">Belopp i %1$s</string>
+    <string name="base_currency">Basvaluta för listan</string>
+    <string name="mode_currency_pair">Valutapar</string>
+    <string name="range_7d">7D</string>
+    <string name="range_1m">1M</string>
+    <string name="range_3m">3M</string>
+    <string name="range_6m">6M</string>
+    <string name="range_1y">1Å</string>
 </resources>

@@ -10,12 +10,17 @@ data class TriggeredAlert(val alert: PriceAlert, val price: Double, val changePe
 object AlertEvaluator {
     const val COOLDOWN_MILLIS = 6L * 60 * 60 * 1000
 
-    /** Current price for keys such as CURRENCY:SEK, GOLD:OZ, GOLD:24K, GOLD:21K, GOLD:18K. */
+    /** Current price for keys such as PAIR:EUR:SYP, CURRENCY:SEK, GOLD:OZ, GOLD:24K, GOLD:21K, GOLD:18K. */
     fun priceOf(assetKey: String, snapshot: MarketSnapshot): Double? {
         val type = assetKey.substringBefore(':')
         val id = assetKey.substringAfter(':', "")
         return when (type) {
             "CURRENCY" -> snapshot.rates[id.uppercase()]
+            "PAIR" -> {
+                val from = id.substringBefore(':')
+                val to = id.substringAfter(':', "")
+                if (from.isEmpty() || to.isEmpty()) null else CurrencyConverter.rate(from, to, snapshot.rates)
+            }
             "GOLD" -> snapshot.goldUsdPerOz?.let { oz ->
                 when (id) {
                     "24K" -> GoldCalculator.perGram24k(oz)

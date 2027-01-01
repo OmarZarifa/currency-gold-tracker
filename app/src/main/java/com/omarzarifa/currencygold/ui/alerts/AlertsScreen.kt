@@ -19,10 +19,12 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -52,11 +54,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.omarzarifa.currencygold.R
 import com.omarzarifa.currencygold.data.model.AlertCondition
+import com.omarzarifa.currencygold.data.model.CurrencyCatalog
 import com.omarzarifa.currencygold.data.model.PriceAlert
 import com.omarzarifa.currencygold.domain.AlertEvaluator
 import com.omarzarifa.currencygold.notifications.NotificationHelper
 import com.omarzarifa.currencygold.ui.AppViewModel
 import com.omarzarifa.currencygold.ui.Format
+import com.omarzarifa.currencygold.ui.components.CurrencyPickerSheet
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -182,14 +186,26 @@ private fun AlertCard(alert: PriceAlert, current: Double?, onToggle: (Boolean) -
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CreateAlertDialog(vm: AppViewModel, onDismiss: () -> Unit, onCreate: (PriceAlert) -> Unit) {
-    val tracked by vm.tracked.collectAsState()
     val snapshot by vm.snapshot.collectAsState()
-    val assets = listOf("GOLD:OZ" to stringResource(R.string.gold_oz), "GOLD:24K" to stringResource(R.string.gold_24k_gram)) +
-        tracked.map { "CURRENCY:$it" to "USD/$it" }
-    var asset by remember { mutableStateOf(assets.first().first) }
+    var isPairMode by remember { mutableStateOf(true) }
+    var goldAsset by remember { mutableStateOf("GOLD:OZ") }
+    var fromCurrency by remember { mutableStateOf("USD") }
+    var toCurrency by remember { mutableStateOf("SEK") }
+    var pickingFor by remember { mutableStateOf<String?>(null) }
     var condition by remember { mutableStateOf(AlertCondition.BELOW) }
     var value by remember { mutableStateOf("") }
-    val hint = snapshot?.let { AlertEvaluator.priceOf(asset, it) }
+
+    val goldOptions = listOf(
+        "GOLD:OZ" to stringResource(R.string.gold_oz),
+        "GOLD:24K" to stringResource(R.string.gold_24k_gram),
+    )
+    val assetKey = if (isPairMode) "PAIR:$fromCurrency:$toCurrency" else goldAsset
+    val displayName = if (isPairMode) {
+        "$fromCurrency/$toCurrency"
+    } else {
+        goldOptions.first { it.first == goldAsset }.second
+    }
+    val hint = snapshot?.let { AlertEvaluator.priceOf(assetKey, it) }
     val threshold = value.replace(',', '.').toDoubleOrNull()
 
     AlertDialog(
@@ -198,7 +214,43 @@ private fun CreateAlertDialog(vm: AppViewModel, onDismiss: () -> Unit, onCreate:
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    assets.forEach { (k, l) -> FilterChip(selected = asset == k, onClick = { asset = k }, label = { Text(l) }) }
+                    FilterChip(
+                        selected = isPairMode,
+                        onClick = { isPairMode = true },
+                        label = { Text(stringResource(R.string.mode_currency_pair)) },
+                    )
+                    FilterChip(
+                        selected = !isPairMode,
+                        onClick = { isPairMode = false },
+                        label = { Text(stringResource(R.string.gold)) },
+                    )
+                }
+                if (isPairMode) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        OutlinedButton(onClick = { pickingFor = "FROM" }, modifier = Modifier.weight(1f)) {
+                            Text("${CurrencyCatalog.flagOf(fromCurrency)} $fromCurrency")
+                        }
+                        FilledTonalIconButton(onClick = {
+                            val tmp = fromCurrency
+                            fromCurrency = toCurrency
+                            toCurrency = tmp
+                        }) {
+                            Icon(Icons.Filled.SwapHoriz, contentDescription = stringResource(R.string.swap))
+                        }
+                        OutlinedButton(onClick = { pickingFor = "TO" }, modifier = Modifier.weight(1f)) {
+                            Text("${CurrencyCatalog.flagOf(toCurrency)} $toCurrency")
+                        }
+                    }
+                } else {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        goldOptions.forEach { (k, l) ->
+                            FilterChip(selected = goldAsset == k, onClick = { goldAsset = k }, label = { Text(l) })
+                        }
+                    }
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     AlertCondition.entries.forEach { c ->
@@ -226,8 +278,8 @@ private fun CreateAlertDialog(vm: AppViewModel, onDismiss: () -> Unit, onCreate:
                     onCreate(
                         PriceAlert(
                             id = UUID.randomUUID().toString(),
-                            assetKey = asset,
-                            displayName = assets.first { it.first == asset }.second,
+                            assetKey = assetKey,
+                            displayName = displayName,
                             condition = condition,
                             threshold = threshold!!,
                             referencePrice = hint,
@@ -238,4 +290,15 @@ private fun CreateAlertDialog(vm: AppViewModel, onDismiss: () -> Unit, onCreate:
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
+
+    if (pickingFor != null) {
+        CurrencyPickerSheet(
+            title = stringResource(if (pickingFor == "FROM") R.string.from_currency else R.string.to_currency),
+            available = snapshot?.rates?.keys.orEmpty(),
+            onSelect = {
+                if (pickingFor == "FROM") fromCurrency = it else toCurrency = it
+            },
+            onDismiss = { pickingFor = null },
+        )
+    }
 }

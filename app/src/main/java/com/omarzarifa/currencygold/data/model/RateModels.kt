@@ -39,6 +39,7 @@ data class AppSettings(
     val checkIntervalMinutes: Long = 30L,
     val goldDisplayCurrency: String = "USD",
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val baseCurrency: String = "USD",
 )
 
 data class CurrencyInfo(

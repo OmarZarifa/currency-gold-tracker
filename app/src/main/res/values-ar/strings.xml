@@ -53,4 +53,16 @@
     <string name="target_label">السعر المستهدف (الآن %1$s)</string>
     <string name="create">إنشاء</string>
     <string name="cancel">إلغاء</string>
+    <string name="converter_title">محوّل العملات</string>
+    <string name="from_currency">من عملة</string>
+    <string name="to_currency">إلى عملة</string>
+    <string name="swap">عكس العملتين</string>
+    <string name="amount_label">المبلغ بـ %1$s</string>
+    <string name="base_currency">العملة الأساسية للقائمة</string>
+    <string name="mode_currency_pair">زوج عملات</string>
+    <string name="range_7d">7 أيام</string>
+    <string name="range_1m">شهر</string>
+    <string name="range_3m">3 أشهر</string>
+    <string name="range_6m">6 أشهر</string>
+    <string name="range_1y">سنة</string>
 </resources>

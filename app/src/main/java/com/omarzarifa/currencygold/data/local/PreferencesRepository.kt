@@ -47,7 +47,7 @@ class PreferencesRepository(private val store: DataStore<Preferences>) {
 
     suspend fun addCurrency(code: String) {
         val c = code.trim().uppercase()
-        if (c.length != 3 || c == "USD") return
+        if (c.length != 3) return
         setCurrencies((trackedCurrencies.first() + c).distinct())
     }
 

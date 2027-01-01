@@ -53,4 +53,16 @@
     <string name="target_label">Target price (now %1$s)</string>
     <string name="create">Create</string>
     <string name="cancel">Cancel</string>
+    <string name="converter_title">Currency converter</string>
+    <string name="from_currency">From currency</string>
+    <string name="to_currency">To currency</string>
+    <string name="swap">Swap currencies</string>
+    <string name="amount_label">Amount in %1$s</string>
+    <string name="base_currency">Base currency for list</string>
+    <string name="mode_currency_pair">Currency pair</string>
+    <string name="range_7d">7D</string>
+    <string name="range_1m">1M</string>
+    <string name="range_3m">3M</string>
+    <string name="range_6m">6M</string>
+    <string name="range_1y">1Y</string>
 </resources>

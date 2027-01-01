@@ -1,6 +1,7 @@
 package com.omarzarifa.currencygold.data
 
 import com.omarzarifa.currencygold.data.model.MarketSnapshot
+import com.omarzarifa.currencygold.domain.CurrencyConverter
 import com.omarzarifa.currencygold.domain.GoldCalculator
 import com.omarzarifa.currencygold.data.model.PricePoint
 import com.omarzarifa.currencygold.data.remote.MarketApi
@@ -54,6 +55,11 @@ class MarketRepository(private val api: MarketApi = MarketApi()) {
             val (type, id) = assetKey.split(":", limit = 2).let { it[0] to it.getOrElse(1) { "" } }
             return when (type) {
                 "CURRENCY" -> rates[id.uppercase()]
+                "PAIR" -> {
+                    val from = id.substringBefore(':')
+                    val to = id.substringAfter(':', "")
+                    if (from.isEmpty() || to.isEmpty()) null else CurrencyConverter.rate(from, to, rates)
+                }
                 "GOLD" -> rates["XAU"]?.takeIf { it > 0 }?.let { oz ->
                     val perOunce = 1.0 / oz
                     when (id) {
