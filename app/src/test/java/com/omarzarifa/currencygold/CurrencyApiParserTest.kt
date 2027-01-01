@@ -58,6 +58,25 @@ class SampleDatesTest {
         assertEquals(15, d.size)
         assertEquals(today.minusDays(29), d.first())
     }
+
+    @Test
+    fun extendedRangesScaleCleanly() {
+        val today = java.time.LocalDate.of(2026, 12, 31)
+        val q = MarketRepository.sampleDates(today, 90)
+        assertEquals(18, q.size)
+        assertEquals(today.minusDays(89), q.first())
+        assertEquals(today, q.last())
+
+        val h = MarketRepository.sampleDates(today, 180)
+        assertEquals(20, h.size)
+        assertEquals(today.minusDays(179), h.first())
+        assertEquals(today, h.last())
+
+        val y = MarketRepository.sampleDates(today, 365)
+        assertEquals(24, y.size)
+        assertEquals(today.minusDays(364), y.first())
+        assertEquals(today, y.last())
+    }
 }
 
 class GoldAssetKeyTest {

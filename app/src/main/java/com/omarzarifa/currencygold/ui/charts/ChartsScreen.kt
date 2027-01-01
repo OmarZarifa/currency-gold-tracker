@@ -13,11 +13,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -28,6 +31,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -37,26 +41,40 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.omarzarifa.currencygold.R
+import com.omarzarifa.currencygold.data.model.CurrencyCatalog
 import com.omarzarifa.currencygold.ui.AppViewModel
 import com.omarzarifa.currencygold.ui.Format
+import com.omarzarifa.currencygold.ui.components.CurrencyPickerSheet
 import com.omarzarifa.currencygold.ui.rates.ChangeBadge
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ChartsScreen(vm: AppViewModel) {
-    val tracked by vm.tracked.collectAsState()
+    val snapshot by vm.snapshot.collectAsState()
     val points by vm.history.collectAsState()
     val loading by vm.historyLoading.collectAsState()
     val failed by vm.historyError.collectAsState()
-    var asset by rememberSaveable { mutableStateOf("GOLD:OZ") }
-    var days by rememberSaveable { mutableIntStateOf(7) }
+
+    var isPairMode by rememberSaveable { mutableStateOf(true) }
+    var goldAsset by rememberSaveable { mutableStateOf("GOLD:OZ") }
+    var fromCurrency by rememberSaveable { mutableStateOf("USD") }
+    var toCurrency by rememberSaveable { mutableStateOf("SEK") }
+    var pickingFor by remember { mutableStateOf<String?>(null) }
+    var days by rememberSaveable { mutableIntStateOf(30) }
     val context = LocalContext.current
 
-    val assets = listOf("GOLD:OZ" to stringResource(R.string.gold_oz), "GOLD:24K" to stringResource(R.string.gold_24k_gram)) +
-        tracked.map { "CURRENCY:$it" to "USD/$it" }
-    val title = assets.firstOrNull { it.first == asset }?.second ?: asset
+    val goldOptions = listOf(
+        "GOLD:OZ" to stringResource(R.string.gold_oz),
+        "GOLD:24K" to stringResource(R.string.gold_24k_gram),
+    )
+    val assetKey = if (isPairMode) "PAIR:$fromCurrency:$toCurrency" else goldAsset
+    val title = if (isPairMode) {
+        "$fromCurrency/$toCurrency"
+    } else {
+        goldOptions.firstOrNull { it.first == goldAsset }?.second ?: goldAsset
+    }
 
-    LaunchedEffect(asset, days) { vm.loadHistory(asset, days) }
+    LaunchedEffect(assetKey, days) { vm.loadHistory(assetKey, days) }
 
     Column(
         Modifier.verticalScroll(rememberScrollState()).padding(16.dp),
@@ -64,20 +82,62 @@ fun ChartsScreen(vm: AppViewModel) {
     ) {
         Text(stringResource(R.string.tab_charts), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            assets.forEach { (key, label) ->
-                FilterChip(selected = asset == key, onClick = { asset = key }, label = { Text(label) })
+            FilterChip(
+                selected = isPairMode,
+                onClick = { isPairMode = true },
+                label = { Text(stringResource(R.string.mode_currency_pair)) },
+            )
+            FilterChip(
+                selected = !isPairMode,
+                onClick = { isPairMode = false },
+                label = { Text(stringResource(R.string.gold)) },
+            )
+        }
+        if (isPairMode) {
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                OutlinedButton(onClick = { pickingFor = "FROM" }, modifier = Modifier.weight(1f)) {
+                    Text("${CurrencyCatalog.flagOf(fromCurrency)}  $fromCurrency", fontWeight = FontWeight.SemiBold)
+                }
+                FilledTonalIconButton(onClick = {
+                    val tmp = fromCurrency
+                    fromCurrency = toCurrency
+                    toCurrency = tmp
+                }) {
+                    Icon(Icons.Filled.SwapHoriz, contentDescription = stringResource(R.string.swap))
+                }
+                OutlinedButton(onClick = { pickingFor = "TO" }, modifier = Modifier.weight(1f)) {
+                    Text("${CurrencyCatalog.flagOf(toCurrency)}  $toCurrency", fontWeight = FontWeight.SemiBold)
+                }
+            }
+        } else {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                goldOptions.forEach { (key, label) ->
+                    FilterChip(selected = goldAsset == key, onClick = { goldAsset = key }, label = { Text(label) })
+                }
             }
         }
-        val options = listOf(7, 14, 30)
+
+        val options = listOf(
+            7 to stringResource(R.string.range_7d),
+            30 to stringResource(R.string.range_1m),
+            90 to stringResource(R.string.range_3m),
+            180 to stringResource(R.string.range_6m),
+            365 to stringResource(R.string.range_1y),
+        )
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            options.forEachIndexed { i, d ->
+            options.forEachIndexed { i, (d, label) ->
                 SegmentedButton(
                     selected = days == d,
                     onClick = { days = d },
                     shape = SegmentedButtonDefaults.itemShape(i, options.size),
-                ) { Text("${d}D") }
+                ) { Text(label, maxLines = 1) }
             }
         }
+
         Box(Modifier.fillMaxWidth().height(260.dp), contentAlignment = Alignment.Center) {
             when {
                 loading -> CircularProgressIndicator()
@@ -102,6 +162,17 @@ fun ChartsScreen(vm: AppViewModel) {
                 Text(stringResource(R.string.share_chart), modifier = Modifier.padding(start = 8.dp))
             }
         }
+    }
+
+    if (pickingFor != null) {
+        CurrencyPickerSheet(
+            title = stringResource(if (pickingFor == "FROM") R.string.from_currency else R.string.to_currency),
+            available = snapshot?.rates?.keys.orEmpty(),
+            onSelect = {
+                if (pickingFor == "FROM") fromCurrency = it else toCurrency = it
+            },
+            onDismiss = { pickingFor = null },
+        )
     }
 }
 

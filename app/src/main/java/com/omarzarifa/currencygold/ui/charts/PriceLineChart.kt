@@ -85,8 +85,13 @@ fun PriceLineChart(points: List<PricePoint>, modifier: Modifier = Modifier) {
                 val value = hi - (hi - lo) * k / 3
                 drawContext.canvas.nativeCanvas.drawText(Format.price(value), 0f, gy + 8f, paint)
             }
+            val showYearMonth = runCatching {
+                val firstDate = java.time.LocalDate.parse(points.first().date)
+                val lastDate = java.time.LocalDate.parse(points.last().date)
+                firstDate.year != lastDate.year || java.time.temporal.ChronoUnit.DAYS.between(firstDate, lastDate) > 120
+            }.getOrDefault(false)
             listOf(0, points.size / 2, points.size - 1).forEach { i ->
-                val text = points[i].date.takeLast(5)
+                val text = if (showYearMonth) points[i].date.take(7) else points[i].date.takeLast(5)
                 val tw = paint.measureText(text)
                 drawContext.canvas.nativeCanvas.drawText(text, (x(i) - tw / 2).coerceIn(left, size.width - tw), size.height - 4f, paint)
             }

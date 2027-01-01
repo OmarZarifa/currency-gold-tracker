@@ -42,9 +42,15 @@ class MarketRepository(private val api: MarketApi = MarketApi()) {
     }
 
     companion object {
-        /** At most 15 evenly spaced dates ending today, covering the last [days] days. */
+        /** Evenly spaced dates ending today, scaling cleanly up to 1-year spans. */
         fun sampleDates(today: LocalDate, days: Int): List<LocalDate> {
-            val count = minOf(days, 15)
+            val count = when {
+                days <= 14 -> days
+                days <= 30 -> 15
+                days <= 90 -> 18
+                days <= 180 -> 20
+                else -> 24
+            }
             if (count <= 1) return listOf(today)
             return (0 until count).map { i ->
                 today.minusDays(Math.round((days - 1) * (1.0 - i.toDouble() / (count - 1))))
